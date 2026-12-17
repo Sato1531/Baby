@@ -1,0 +1,135 @@
+* {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #fff9f5; /* Soft warm cream background */
+        color: #4a4a4a;
+        padding: 20px;
+        min-width: 0;
+      }
+
+      /* Header Styling */
+      header {
+        text-align: center;
+        padding: 30px 15px 40px;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        color: #e07a5f; /* Soft terracotta/coral */
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+        line-height: 1.1;
+      }
+
+      header p {
+        font-size: 1.1rem;
+        color: #7d8597;
+      }
+
+      /* Three-Column Masonry Gallery Layout */
+      .gallery-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        column-count: 3; /* Arranges images into 3 columns */
+        column-gap: 20px; /* Spacing between columns */
+      }
+
+      /* Individual Photo Cards */
+      .gallery-item {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+        margin-bottom: 20px; /* Spacing below each image */
+        break-inside: avoid;
+        -webkit-column-break-inside: avoid;
+        border-radius: 18px; /* Rounded corners */
+        overflow: hidden;
+        background-color: #ffffff;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+        cursor: pointer;
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: auto; /* Preserves natural varying heights */
+        display: block;
+        transition: transform 0.4s ease;
+      }
+
+      /* Hover Effects */
+      .gallery-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 28px rgba(224, 122, 95, 0.25);
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.06); /* Gentle zoom effect */
+      }
+
+      /* Caption Overlay on Hover */
+      .caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(61, 64, 91, 0.85));
+        color: #ffffff;
+        padding: 20px 15px 15px;
+        font-size: 1rem;
+        font-weight: 500;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .gallery-item:hover .caption {
+        opacity: 1;
+      }
+
+      /* Keep three columns on every device size. */
+      @media (max-width: 600px) {
+        body {
+          padding: 8px;
+        }
+
+        header {
+          padding: 20px 4px 24px;
+        }
+
+        .gallery-container {
+          column-count: 3;
+          column-gap: 8px;
+        }
+
+        header h1 {
+          font-size: clamp(1.5rem, 8vw, 2.25rem);
+        }
+
+        header p {
+          font-size: 0.9rem;
+        }
+
+        .gallery-item {
+          margin-bottom: 8px;
+          border-radius: 10px;
+        }
+      }
+
+      @media (hover: none) {
+        .gallery-item {
+          cursor: default;
+        }
+
+        .caption {
+          opacity: 1;
+          padding: 28px 12px 12px;
+          font-size: 0.95rem;
+        }
+      }
